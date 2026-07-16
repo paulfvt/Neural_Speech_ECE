@@ -23,7 +23,7 @@ Le modèle d'inférence (implémenté dans `fp6.txt` / `fp6_cnn_dataset_model.h`
 ### Standardisation et Sortie Softmax :
 1. **Standardisation (Z-Score)** : Avant l'injection dans le CNN, les 806 caractéristiques d'entrée ($62 \times 13$) sont centrées-réduites grâce aux vecteurs de moyennes (`fp6_cnn_dataset_feature_means`) et d'écarts-types (`fp6_cnn_dataset_feature_stddevs`) pré-calculés.
 2. **Stabilité du Softmax** : La fonction d'activation finale applique une exponentiation normalisée après avoir soustrait le logit maximal, évitant ainsi les dépassements de capacité mémoire (overflow) lors des calculs flottants :
-   $$P(\text{classe } i) = \frac{e^{\text{logit}_i - \max(\text{logits})}}{\sum_{j} e^{\text{logit}_j - \max(\text{logits})}}$$
+  > **P(classe *i*) = e<sup>logit<sub>*i*</sub> - max(logits)</sup> / &Sigma; e<sup>logit<sub>*j*</sub> - max(logits)</sup>**
 
 ---
 
